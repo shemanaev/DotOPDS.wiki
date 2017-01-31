@@ -102,3 +102,9 @@ Format `keyword:`.
 ##### FOLDER `string`
 
 Folder relative to library root. (this one isn't implemented yet in DotOPDS)
+
+Example:
+
+```
+Shakespeare,William,:<0x04>tragedy:<0x04>Hamlet<0x04><0x04>0<0x04>shakespeare_hamlet<0x04>31878<0x04>1<0x04><0x04>fb2<0x04>1602-07-26<0x04><CR><LF>
+```
