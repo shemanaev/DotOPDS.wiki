@@ -1,18 +1,20 @@
-### `inpx`
-It's zip file with changed extension.
-You should put such files there:
+# `inpx`
+It's a zip file with file extension changed to `.inpx` that contains next files:
 
 - `collection.info`
 - `version.info`
 - `structure.info` **optional**
 - one or more `.inp`
 
-#### `collection.info`
+## `collection.info`
 
-First line: collection name
-Second line: collection filename (usually like `.inpx` but without extension)
-Third line: type. 0 - fb2, 1 - non-fb2
-Fourth line: description
+**First line**: collection name
+
+**Second line**: collection filename (usually like `.inpx` but without extension)
+
+**Third line**: type. 0 - fb2, 1 - non-fb2
+
+**Fourth line**: description
 
 Example:
 
@@ -23,9 +25,9 @@ my_pdf_collection
 My fancy PDF collection of useful stuff.
 ```
 
-#### `version.info`
+## `version.info`
 
-One line with collection version. Date used as version often.
+One line with collection version. Date is often used as version.
 
 Example:
 
@@ -33,75 +35,40 @@ Example:
 20170131
 ```
 
-#### `structure.info`
+## `structure.info`
 
-It specifies structure of `.inp` files in archive.
-Default structure (if this file isn't present): `AUTHOR;GENRE;TITLE;SERIES;SERNO;FILE;SIZE;LIBID;DEL;EXT;DATE;`
+Specifies the structure of `.inp` files in archive.
+Default structure (if this file isn't present):
 
-#### `file.inp`
+```
+AUTHOR;GENRE;TITLE;SERIES;SERNO;FILE;SIZE;LIBID;DEL;EXT;DATE;
+```
 
-Contains book description. One per line. Line delimiter - `\r\n`.
-Line fileds should be the same as in `structure.info` except delimiter is `0x04` instead of `;`.
+## `file.inp`
+
+Contains books descriptions. One per line. Line delimiter - `\r\n`.
+Line fileds should be in the same order as in `structure.info` except delimited by `0x04` instead of `;`.
 Field can be empty, i.e. have zero length.
 
-Fields description:
+### Fields description:
 
-##### AUTHOR `string`
-One or more authors in format `Surname,Name,Middlename:` without spaces.
+| Field    | Type     | Description                                                                        |
+|----------|----------|------------------------------------------------------------------------------------|
+| AUTHOR   | string   | One or more authors in format `Last name,First name,Middle name:` without spaces.  |
+| GENRE    | string   | One or more genres in format `genre_id:`. Can be found in `Genres.cs`.             |
+| TITLE    | string   | Book title.                                                                        |
+| SERIES   | string   | Book series.                                                                       |
+| SERNO    | integer  | Book number in series.                                                             |
+| FILE     | string   | File name without extension.                                                       |
+| SIZE     | integer  | File size in bytes.                                                                |
+| LIBID    | integer  | Book id in library. Likely to be unique across one `.inpx` file.                   |
+| DEL      | integer? | Empty - book is present. `1` - book is deleted.                                    |
+| EXT      | string   | File extension without front dot.                                                  |
+| DATE     | string   | Date of book publication or adding to the library. Must be in format `YYYY-MM-DD`. |
+| LANG     | string   | Book's language. `en`, `ru`, etc...                                                |
+| KEYWORDS | string   | Format `keyword:`.                                                                 |
+| FOLDER   | string   | Folder relative to library root. (this one isn't implemented yet in DotOPDS)       |
 
-##### GENRE `string`
-
-One or more genres in format `genre_id:`. Can be found in `Genres.cs`.
-
-##### TITLE `string`
-
-Book title.
-
-##### SERIES `string`
-
-Book series.
-
-##### SERNO `integer`
-
-Book number in series.
-
-##### FILE `string`
-
-Filename without extension.
-
-##### SIZE `integer`
-
-File size in bytes.
-
-##### LIBID `integer`
-
-Book id in library. Likely to be unique across one `.inpx` file.
-
-##### DEL `integer?`
-
-Empty - book is present.
-1 - book is deleted.
-
-##### EXT `string`
-
-File extension without front dot.
-
-##### DATE `string`
-
-Date of book publication or adding to library.
-Should be in format `YYYY-MM-DD`.
-
-##### LANG `string`
-
-Book's language. `en`, `ru`, etc...
-
-##### KEYWORDS `string`
-
-Format `keyword:`.
-
-##### FOLDER `string`
-
-Folder relative to library root. (this one isn't implemented yet in DotOPDS)
 
 Example:
 
